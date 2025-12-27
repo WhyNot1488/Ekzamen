@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Лесная Уют</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>會員註冊</h1>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="container">
+    <div class="card auth-form">
+      <form id="registerForm">
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Пароль (≥6 символов)" required>
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+      <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Салон красоты «Лесная Уют»</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/user.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module">
+    import { updateNavigation } from './js/nav.js';
+    auth.onAuthStateChanged(() => updateNavigation());
+  </script>
+</body>
+</html>

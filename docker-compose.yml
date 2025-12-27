@@ -1,0 +1,10 @@
+# docker-compose.yml
+version: '3.8'
+services:
+  salon:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro  # для live-обновления при разработке
+    restart: unless-stopped
